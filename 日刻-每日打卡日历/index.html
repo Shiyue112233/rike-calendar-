@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193330">
+  <meta name="description" content="日刻：把一天过成四小步的每日打卡日历。四项习惯，完成打勾、未完成画圈、不记录留空；每完成一项，点亮一颗星。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="日刻">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>日刻 · 每日打卡日历</title>
+</head>
+<body>
+  <div class="page-atmosphere" aria-hidden="true">
+    <span class="ambient ambient--sun"></span>
+    <span class="ambient ambient--moss"></span>
+    <span class="ambient ambient--dusk"></span>
+  </div>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5.5 12.5 10 17l8.5-9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-earphones" viewBox="0 0 48 48">
+      <path d="M11 26v-3a13 13 0 0 1 26 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="8.5" y="24" width="8" height="13" rx="4" fill="currentColor" opacity=".92"/>
+      <rect x="31.5" y="24" width="8" height="13" rx="4" fill="currentColor" opacity=".92"/>
+      <path d="M19 35c1.8 2.8 5 4.2 8.5 3.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M35.5 20.5c2.8.4 4.8 2.2 5.5 4.8M36 16c4.6.7 7.8 3.9 8.7 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+    <symbol id="i-breath" viewBox="0 0 48 48">
+      <circle cx="24" cy="20" r="8.5" fill="none" stroke="currentColor" stroke-width="2.3"/>
+      <circle cx="24" cy="20" r="3.2" fill="currentColor"/>
+      <path d="M10 33c5 0 6.5 4.2 14 4.2S33 33 38 33M14.5 39.5c4 0 5.3 2.2 9.5 2.2s5.5-2.2 9.5-2.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".72"/>
+      <path d="M24 8V5M11 13l-2.2-2.1M37 13l2.2-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+    <symbol id="i-motion" viewBox="0 0 48 48">
+      <circle cx="31.5" cy="13" r="5" fill="currentColor"/>
+      <path d="m27 20-7.5 8.5 8 3.4 3.5 9.1M27 20l8.2 6.2 6.3-1.8M27 20l-8.5-2.2-6 5.2M27.5 31.9l-8.3 7.1-5.2-1.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.5 24H13M6 31h4.5M40 27h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <symbol id="i-review" viewBox="0 0 48 48">
+      <path d="M29.5 10.5a14.5 14.5 0 1 0 9 23.5 13 13 0 0 1-9-23.5Z" fill="currentColor"/>
+      <path d="M33.5 10v4M31.5 12h4M40 17v3M38.5 18.5h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".72"/>
+      <path d="M13 34.5c5.8-1.2 9-2 13-3.8M14 39c4.4-.8 7.4-1.3 10.5-2.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <symbol id="i-sunrise" viewBox="0 0 32 32">
+      <path d="M5 24h22M8 20a8 8 0 0 1 16 0M16 4v3M6.5 9.5l2.1 2.1M25.5 9.5l-2.1 2.1M3 16h3M26 16h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M8 27h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 32 32">
+      <rect x="5" y="7" width="22" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M5 13h22M11 4v6M21 4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M11 19h2M16 19h2M21 19h.2M11 23h2M16 23h2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 32 32">
+      <path d="M16 3.5c1.8 7.2 5.3 10.7 12.5 12.5C21.3 17.8 17.8 21.3 16 28.5 14.2 21.3 10.7 17.8 3.5 16 10.7 14.2 14.2 10.7 16 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M25.5 4.5v5M23 7h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 32 32">
+      <path d="M6 10h20M6 22h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="10" r="3" fill="currentColor"/>
+      <circle cx="21" cy="22" r="3" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v11M7.5 11.5 12 16l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 16V5M7.5 8.5 12 4l4.5 4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <rect x="7" y="2.5" width="10" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M10.5 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="日刻，每日打卡日历">
+        <span class="brand__mark" aria-hidden="true">
+          <span class="brand__sun"></span>
+          <span class="brand__line"></span>
+        </span>
+        <span class="brand__words">
+          <span class="brand__name">日刻</span>
+          <span class="brand__tagline">把一天，过成四小步</span>
+        </span>
+      </div>
+      <button class="icon-button" id="settingsButton" type="button" aria-label="数据与设置">
+        <svg aria-hidden="true"><use href="#i-settings"></use></svg>
+      </button>
+    </header>
+
+    <main id="appMain">
+      <section class="view is-active" id="todayView" data-view="today" aria-labelledby="todayTitle">
+        <div class="today-heading reveal reveal--1">
+          <div>
+            <p class="eyebrow" id="todayKicker">今日手账</p>
+            <h2 id="todayTitle">把今天，轻轻记下</h2>
+          </div>
+          <div class="date-badge" aria-label="今天的日期">
+            <span class="date-badge__month" id="todayMonth">12月</span>
+            <strong id="todayDay">14</strong>
+            <span class="date-badge__week" id="todayWeek">周一</span>
+          </div>
+        </div>
+
+        <article class="hero-card reveal reveal--2" aria-labelledby="heroHeading">
+          <div class="hero-card__wash" aria-hidden="true"></div>
+          <div class="hero-card__top">
+            <div>
+              <p class="hero-card__label" id="heroHeading">今日星轨</p>
+              <p class="hero-card__score">
+                <strong id="todayStarCount">0</strong>
+                <span>/ 4 颗星</span>
+              </p>
+            </div>
+            <div class="hero-seal" aria-hidden="true">
+              <span>DAY</span>
+              <strong id="heroDayNumber">14</strong>
+            </div>
+          </div>
+
+          <div class="constellation" id="todayConstellation" aria-hidden="true"></div>
+          <p class="hero-card__message" id="todayMessage">今天，从第一颗星开始。</p>
+          <p class="hero-card__rule">每完成一项，点亮一颗星；不必等四项都完成。</p>
+        </article>
+
+        <div class="section-heading reveal reveal--2">
+          <div>
+            <p class="eyebrow">FOUR MOMENTS</p>
+            <h3>今天的四刻</h3>
+          </div>
+          <div class="mark-key" aria-label="图例：勾表示完成，圈表示未完成，无标记表示未记录">
+            <span><svg aria-hidden="true"><use href="#i-check"></use></svg>完成</span>
+            <span><svg aria-hidden="true"><use href="#i-circle"></use></svg>没做</span>
+            <span class="mark-key__blank"></span>
+            <span>未记录</span>
+          </div>
+        </div>
+
+        <div class="habit-list reveal reveal--3" id="todayHabits"></div>
+        <p class="interaction-tip reveal reveal--3">
+          <span class="interaction-tip__spark" aria-hidden="true">✦</span>
+          点「勾」记完成，点「圈」记没做；再点一次已选中的图标，就回到未记录。
+        </p>
+
+        <article class="gentle-note reveal reveal--4">
+          <span class="gentle-note__orbit" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">A SMALL REMINDER</p>
+            <p class="gentle-note__quote">今天不是考试。<br>哪怕只做了一点，也是在靠近想成为的自己。</p>
+          </div>
+          <span class="gentle-note__seal" aria-hidden="true">日<br>课</span>
+        </article>
+      </section>
+
+      <section class="view" id="calendarView" data-view="calendar" aria-labelledby="calendarTitle" hidden>
+        <div class="page-heading reveal reveal--1">
+          <p class="eyebrow">MONTHLY ALMANAC</p>
+          <h2 id="calendarTitle">把日子，连成一片星光</h2>
+          <p>点选过去或今天的任一日期，都可以补记或修改。</p>
+        </div>
+
+        <article class="calendar-card reveal reveal--2">
+          <div class="calendar-toolbar">
+            <button class="calendar-arrow" id="prevMonth" type="button" aria-label="查看上个月">
+              <svg aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </button>
+            <div class="calendar-toolbar__title" aria-live="polite">
+              <span id="calendarYear">2026</span>
+              <strong id="calendarMonth">十二月</strong>
+            </div>
+            <button class="calendar-arrow calendar-arrow--next" id="nextMonth" type="button" aria-label="查看下个月">
+              <svg aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </button>
+          </div>
+
+          <div class="month-summary" aria-label="本月概览">
+            <div class="month-summary__item">
+              <span class="month-summary__icon month-summary__icon--star" aria-hidden="true">✦</span>
+              <span><strong id="monthStars">0</strong> 颗星</span>
+            </div>
+            <span class="month-summary__divider" aria-hidden="true"></span>
+            <div class="month-summary__item">
+              <span class="month-summary__icon month-summary__icon--days" aria-hidden="true"></span>
+              <span>记录了 <strong id="monthRecordedDays">0</strong> 天</span>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid" role="group" aria-label="月历"></div>
+
+          <div class="calendar-legend" aria-label="日历图例">
+            <span><i class="mini-mark mini-mark--star" aria-hidden="true"></i>完成</span>
+            <span><i class="mini-mark mini-mark--missed" aria-hidden="true"></i>未完成</span>
+            <span><i class="mini-mark mini-mark--none" aria-hidden="true"></i>未记录</span>
+            <span class="calendar-legend__order">每格四项，从早到晚</span>
+          </div>
+        </article>
+
+        <article class="day-detail reveal reveal--3" aria-labelledby="selectedDayTitle">
+          <header class="day-detail__header">
+            <div>
+              <p class="eyebrow" id="selectedDayLabel">12月14日 · 今天</p>
+              <h3 id="selectedDayTitle">这一天的四刻</h3>
+            </div>
+            <div class="day-detail__score" id="selectedDayScore" aria-live="polite"></div>
+          </header>
+          <div class="habit-list habit-list--compact" id="selectedHabits"></div>
+          <p class="day-detail__tip" id="selectedDayTip">还没有记录也没关系，想起来时再补一笔。</p>
+        </article>
+      </section>
+
+      <section class="view" id="footprintsView" data-view="footprints" aria-labelledby="footprintsTitle" hidden>
+        <div class="page-heading reveal reveal--1">
+          <p class="eyebrow">LITTLE TRACES</p>
+          <h2 id="footprintsTitle">每一步，都算数</h2>
+          <p>这里没有排名，也不比满分。只看看，你已经走了多远。</p>
+        </div>
+
+        <article class="trace-hero reveal reveal--2">
+          <div class="trace-hero__glow" aria-hidden="true"></div>
+          <div class="trace-hero__main">
+            <p>累计点亮的星星</p>
+            <div><strong id="totalStars">0</strong><span>颗</span></div>
+          </div>
+          <div class="trace-hero__metrics">
+            <div><strong id="totalRecordedDays">0</strong><span>有记录的天数</span></div>
+            <span class="trace-hero__divider" aria-hidden="true"></span>
+            <div><strong id="currentStarStreak">0</strong><span>连续有星的日子</span></div>
+          </div>
+          <div class="trace-hero__orbit trace-hero__orbit--one" aria-hidden="true"></div>
+          <div class="trace-hero__orbit trace-hero__orbit--two" aria-hidden="true"></div>
+        </article>
+
+        <section class="panel reveal reveal--3" aria-labelledby="weekTitle">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">LAST 7 DAYS</p>
+              <h3 id="weekTitle">最近七天</h3>
+            </div>
+            <span class="panel__note">星星越多，完成的项越多</span>
+          </div>
+          <div class="week-strip" id="weekStrip"></div>
+        </section>
+
+        <section class="panel reveal reveal--4" aria-labelledby="rhythmTitle">
+          <div class="panel__heading">
+            <div>
+              <p class="eyebrow">FOUR RHYTHMS</p>
+              <h3 id="rhythmTitle">四种节奏</h3>
+            </div>
+            <span class="panel__note">最近 14 天</span>
+          </div>
+          <div class="rhythm-list" id="rhythmList"></div>
+          <p class="panel__footnote">实心是完成，空心圈是没做，浅色小点是未记录。空白也是节奏的一部分。</p>
+        </section>
+
+        <article class="backup-banner reveal reveal--4">
+          <div class="backup-banner__icon" aria-hidden="true">
+            <svg><use href="#i-download"></use></svg>
+          </div>
+          <div>
+            <h3>把足迹留在自己手里</h3>
+            <p>记录只保存在这台设备的浏览器里，不会上传。换手机前记得导出备份。</p>
+          </div>
+          <button class="text-button" id="openBackupButton" type="button">备份数据</button>
+        </article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <span class="bottom-nav__backdrop" aria-hidden="true"></span>
+      <button class="nav-item is-active" type="button" data-target="today" aria-current="page">
+        <span class="nav-item__icon"><svg aria-hidden="true"><use href="#i-sunrise"></use></svg></span>
+        <span>今日</span>
+      </button>
+      <button class="nav-item" type="button" data-target="calendar">
+        <span class="nav-item__icon"><svg aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+        <span>月历</span>
+      </button>
+      <button class="nav-item" type="button" data-target="footprints">
+        <span class="nav-item__icon"><svg aria-hidden="true"><use href="#i-spark"></use></svg></span>
+        <span>足迹</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="settings-dialog__inner">
+      <header class="settings-dialog__header">
+        <div>
+          <p class="eyebrow">YOUR DATA</p>
+          <h2 id="settingsTitle">数据与设置</h2>
+        </div>
+        <button class="icon-button icon-button--paper" id="closeSettingsButton" type="button" aria-label="关闭设置">
+          <svg aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+
+      <div class="privacy-card">
+        <span class="privacy-card__lock" aria-hidden="true"></span>
+        <p><strong>只属于你的一本手账</strong>记录保存在当前浏览器中，不上传云端，也不需要注册账号。</p>
+      </div>
+
+      <div class="settings-actions">
+        <button class="setting-row" id="installButton" type="button" hidden>
+          <span class="setting-row__icon"><svg aria-hidden="true"><use href="#i-phone"></use></svg></span>
+          <span><strong>安装到手机主屏幕</strong><small>像普通 App 一样打开，离线也能记录</small></span>
+          <span class="setting-row__arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="setting-row" id="exportButton" type="button">
+          <span class="setting-row__icon"><svg aria-hidden="true"><use href="#i-download"></use></svg></span>
+          <span><strong>导出备份</strong><small>保存一份 JSON 文件，换设备时可恢复</small></span>
+          <span class="setting-row__arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="setting-row" id="importButton" type="button">
+          <span class="setting-row__icon"><svg aria-hidden="true"><use href="#i-upload"></use></svg></span>
+          <span><strong>导入备份</strong><small>用之前导出的文件恢复全部记录</small></span>
+          <span class="setting-row__arrow" aria-hidden="true">›</span>
+        </button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </div>
+
+      <button class="danger-button" id="resetButton" type="button">清空所有打卡记录</button>
+      <p class="settings-dialog__version">日刻 · 本地离线版 1.0</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
